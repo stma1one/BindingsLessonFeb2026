@@ -1,0 +1,77 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="BindingsLesson.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30,35" Spacing="25">
+            <Label
+                x:Name="textlbl"
+                Margin="15"
+                BindingContext="{Binding Source={x:Reference rotation_slider}}"
+                FontSize="Large"
+                HorizontalOptions="Center"
+                Opacity="{Binding Value, Source={x:Reference opacity_slider}}"
+                Rotation="{Binding Value}"
+                Text="קשה יש רק בלחם"
+                VerticalOptions="Center" />
+            <Label
+                FontSize="Large"
+                HorizontalOptions="Center"
+                Opacity="{Binding Value, Source={x:Reference opacity_slider}}"
+                Text="שאגת הארי" />
+
+            <Grid
+                ColumnDefinitions="*,4*"
+                RowDefinitions="*,*,*"
+                RowSpacing="7">
+                <Label
+                    FontSize="20"
+                    HorizontalTextAlignment="Center"
+                    Text="סיבוב" />
+                <Slider
+                    x:Name="rotation_slider"
+                    Grid.Column="1"
+                    Maximum="360"
+                    MaximumTrackColor="Red"
+                    Minimum="0"
+                    MinimumTrackColor="Green"
+                    ThumbImageSource="slider.png" />
+                <Label
+                    Grid.Row="1"
+                    FontSize="15"
+                    HorizontalTextAlignment="Center"
+                    Text="הגדלה/הקטנה" />
+                <Slider
+                    x:Name="scale_slider"
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    BindingContext="{Binding Source={x:Reference textlbl}}"
+                    Maximum="3"
+                    MaximumTrackColor="Red"
+                    Minimum="1"
+                    MinimumTrackColor="Green"
+                    ThumbImageSource="slider.png"
+                    Value="{Binding Scale, Mode=OneWayToSource}" />
+
+                <Label
+                    Grid.Row="2"
+                    HorizontalTextAlignment="Center"
+                    Text="שקיפות" />
+                <Slider
+                    x:Name="opacity_slider"
+                    Grid.Row="2"
+                    Grid.Column="1"
+                    Maximum="1"
+                    MaximumTrackColor="Red"
+                    Minimum="0"
+                    MinimumTrackColor="Green"
+                    ThumbImageSource="slider.png" />
+            </Grid>
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
+</ContentPage>
