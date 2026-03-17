@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 
 namespace BindingsLesson.Models
 {
+//base class for Notifications through Bindings
 	internal class ObservableObject : INotifyPropertyChanged
 	{
 		public event PropertyChangedEventHandler? PropertyChanged;
