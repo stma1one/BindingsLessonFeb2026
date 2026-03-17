@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace BindingsLesson.Models
 {
-	internal class Student:INotifyPropertyChanged
+	internal class Student:ObservableObject
 	{
 		private string _name;
 		private string _imageUrl;
@@ -37,12 +37,7 @@ namespace BindingsLesson.Models
 			}
 		}
 
-		public event PropertyChangedEventHandler? PropertyChanged;
 
-		public void OnPropertyChanged([CallerMemberName] string? propertyName=null)
-		{
-			PropertyChanged?.Invoke(this,new PropertyChangedEventArgs(propertyName));
-		}
 
 	}
 }
